@@ -39,6 +39,11 @@ function App() {
   const [editName, setEditName] = useState("");
   const [editDays, setEditDays] = useState(Array(7).fill(false));
 
+  // Mark that the app has been used so returning users skip the landing page.
+  useEffect(() => {
+    localStorage.setItem("hasUsedApp", "true");
+  }, []);
+
   useEffect(() => {
     localStorage.setItem("itemsData", JSON.stringify(items));
   }, [items]);
@@ -173,7 +178,7 @@ function App() {
         {/* HEADER */}
         <div className="bg-white rounded-3xl shadow-sm p-8">
           <h1 className="text-3xl font-semibold text-[#7B4156] text-center">
-            This Week
+            this week
           </h1>
           <p className="text-sm text-gray-500 text-center mt-1 mb-10">
             Small steps, every day.
