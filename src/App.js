@@ -258,7 +258,7 @@ function App() {
                       value={newItem}
                       onChange={(e) => setNewItem(e.target.value)}
                       placeholder="Add item…"
-                      className="w-full px-4 py-2 rounded-xl border"
+                      className="w-full px-4 py-3 rounded-xl border border-[#7B4156]/30 focus:border-[#7B4156] text-[#7B4156] placeholder:text-gray-400"
                     />
 
                     <div className="grid grid-cols-7 gap-2">
@@ -275,7 +275,7 @@ function App() {
                             ${
                               selectedDays[i]
                                 ? "bg-[#7B4156] text-white"
-                                : "bg-[#EFE7EA] text-[#7B4156]"
+                                : "bg-[#EFE7EA]/70 text-[#7B4156]/70"
                             }`}
                         >
                           {d}
@@ -283,14 +283,25 @@ function App() {
                       ))}
                     </div>
 
-                    <button className="w-full py-2 bg-[#7B4156] text-white rounded-xl">
-                      Add item
-                    </button>
+                    <div className="flex justify-end">
+                      <button
+                        className="
+                          px-5 py-2
+                          rounded-xl
+                          bg-[#7B4156]/85
+                          text-white text-sm font-medium
+                          hover:bg-[#7B4156]
+                          transition
+                        "
+                      >
+                        Add to week
+                      </button>
+                    </div>
                   </form>
 
                   <button
                     onClick={() => setShowArchived((v) => !v)}
-                    className="text-xs text-[#7B4156] mb-4"
+                    className="text-xs text-gray-400 hover:text-[#7B4156] mb-4"
                   >
                     {showArchived ? "Hide archived" : "Show archived"}
                   </button>
@@ -303,7 +314,7 @@ function App() {
                         onDragStart={() => setDragId(i.id)}
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={() => onDrop(i.id)}
-                        className="bg-white p-4 rounded-2xl shadow-sm cursor-move"
+                        className="bg-white/70 p-4 rounded-2xl shadow-sm cursor-move"
                       >
                         {editingId === i.id ? (
                           <>
@@ -356,13 +367,14 @@ function App() {
                           </>
                         ) : (
                           <div className="flex justify-between">
-                            <span className="text-[#7B4156]">
+                            <span className="text-[#7B4156] font-medium">
                               {i.name}
                             </span>
                             <div className="flex gap-3 text-xs">
                               {!i.archived && (
                                 <button
                                   onClick={() => startEdit(i)}
+                                  className="text-xs text-gray-400 hover:text-[#7B4156]"
                                 >
                                   Edit
                                 </button>
@@ -372,6 +384,7 @@ function App() {
                                   onClick={() =>
                                     archiveItem(i.id)
                                   }
+                                  className="text-xs text-gray-400 hover:text-[#7B4156]"
                                 >
                                   Archive
                                 </button>
@@ -380,6 +393,7 @@ function App() {
                                   onClick={() =>
                                     restoreItem(i.id)
                                   }
+                                  className="text-xs text-gray-400 hover:text-[#7B4156]"
                                 >
                                   Restore
                                 </button>
